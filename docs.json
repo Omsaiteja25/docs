@@ -18,33 +18,36 @@
       "url": "https://agntlabs.ai/dashboard"
     }
   ],
-  "navigation": [
+  "navigation": {
+  "tabs": [
     {
-      "group": "Getting Started",
-      "pages": [
-        "getting-started/introduction",
-        "getting-started/quickstart"
+      "tab": "Documentation",
+      "groups": [
+        {
+          "group": "Getting Started",
+          "pages": [
+            "getting-started/introduction",
+            "getting-started/quickstart"
+          ]
+        },
+        {
+          "group": "Building Your Agent",
+          "pages": [
+            "agent/creating-your-first-agent",
+            "agent/customizing",
+            "agent/actions",
+            "agent/testing-and-deploying"
+          ]
+        },
+        {
+          "group": "Analytics",
+          "pages": ["analytics/overview"]
+        },
+        {
+          "group": "Plans & Billing",
+          "pages": ["billing/plans"]
+        }
       ]
-    },
-    {
-      "group": "Building Your Agent",
-      "pages": [
-        "agent/creating-your-first-agent",
-        "agent/customizing",
-        "agent/actions",
-        "agent/testing-and-deploying"
-      ]
-    },
-    {
-      "group": "Analytics",
-      "pages": ["analytics/overview"]
-    },
-    {
-      "group": "Plans & Billing",
-      "pages": ["billing/plans"]
     }
-  ],
-  "footerSocials": {
-    "twitter": "https://twitter.com/agntlabs"
-  }
-}
+  ]
+}}
