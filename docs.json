@@ -1,9 +1,9 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Agntlabs.ai",
+  "name": "AgntLabs",
   "theme": "mint",
   "colors": {
-    "primary": "#7d5f92",
+    "primary": "#774BE5",
     "light": "#9f80da",
     "dark": "#573e69"
   },
@@ -19,35 +19,50 @@
     }
   ],
   "navigation": {
-  "tabs": [
-    {
-      "tab": "Documentation",
-      "groups": [
-        {
-          "group": "Getting Started",
-          "pages": [
-            "getting-started/introduction",
-            "getting-started/quickstart"
-          ]
-        },
-        {
-          "group": "Building Your Agent",
-          "pages": [
-            "agent/creating-your-first-agent",
-            "agent/customizing",
-            "agent/actions",
-            "agent/testing-and-deploying"
-          ]
-        },
-        {
-          "group": "Analytics",
-          "pages": ["analytics/overview"]
-        },
-        {
-          "group": "Plans & Billing",
-          "pages": ["billing/plans"]
-        }
-      ]
-    }
-  ]
-}}
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "getting-started/introduction",
+              "getting-started/quickstart"
+            ]
+          },
+          {
+            "group": "Your Agents",
+            "pages": [
+              "agent/creating-your-first-agent",
+              "agent/knowledge-base",
+              "agent/customizing"
+            ]
+          },
+          {
+            "group": "Running Your Agent",
+            "pages": [
+              "dashboard/home",
+              "dashboard/conversations",
+              "analytics/overview",
+              "agent/actions"
+            ]
+          },
+          {
+            "group": "Going Live",
+            "pages": [
+              "agent/testing-and-deploying",
+              "channels/overview"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "account/team",
+              "billing/plans"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

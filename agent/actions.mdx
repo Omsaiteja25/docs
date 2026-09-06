@@ -1,121 +1,181 @@
 ---
 title: "Actions"
-description: "Configure pre-built actions like ticket creation, appointment booking, order tracking, and lead capture."
+description: "Let your agent raise tickets, book appointments, track orders, capture leads and collect feedback."
 ---
 
-# Actions
+Actions let your agent *do* things, not just answer. When a customer asks to book a call or track an order, your agent runs the matching action instead of searching your knowledge base.
 
-Actions let your agent do more than answer questions. When a customer expresses a specific intent — like wanting to book a meeting or track an order — your agent can trigger a built-in action to handle it automatically.
+## How an action gets triggered
 
-## How Actions Work
+Intent is decided by an AI classifier, not keyword matching.
 
-Actions are powered by AI intent detection. When a customer sends a message, the system analyzes the intent and checks if it matches an enabled action. If it does, the action is triggered instead of the standard knowledge base response.
+<Warning>
+**Do not write config expecting trigger words to work.** There is no keyword list. The classifier reads the whole conversation and decides whether the customer is genuinely asking for that action.
 
-You enable and configure actions from the **Actions** tab in your agent settings.
+This is deliberate. Keyword matching used to fire Track Order on *"I don't know my order ID"* and Lead Capture on the word *"yes"*. The classifier only triggers when a customer **explicitly** requests something, and when it is unsure it does nothing and answers normally.
+</Warning>
 
-## Action Limits by Plan
+One consequence worth knowing: a bare "yes" only counts as accepting an action if your agent actually offered that action on the previous turn.
 
-| Plan | Actions Available |
-|------|-------------------|
+Actions are also never triggered on an out-of-scope question. If a message is off-topic, your agent declines cleanly rather than offering to capture a lead.
+
+## How many you can enable
+
+| Plan | Enabled actions |
+|---|---|
 | Free | 1 |
-| Standard | 3 |
+| Starter | 3 |
 | Pro | 5 |
 | Elite | 8 |
 
-## Available Actions
+Going over shows an **Action Limit Exceeded** banner on Home.
+
+## The actions
 
 <CardGroup cols={2}>
+  <Card title="Raise Support Ticket" icon="ticket">
+    Creates a ticket and notifies your team. Opens a form in the chat.
+  </Card>
   <Card title="Lead Capture" icon="user-plus">
-    Automatically collect contact information when users show buying interest. Triggers on pricing questions, demo requests, or after a configurable number of messages.
-
-    **Configure:** Choose which fields to collect (name, email, phone, company), set a trigger mode (automatic, keyword-based, or after N messages), and optionally send leads to a webhook.
+    Collects contact details in conversation, one question at a time.
   </Card>
-
-  <Card title="Sales Assistant" icon="handshake">
-    Full sales process orchestration — from discovery questions through qualification to closing. Guides the conversation through a structured sales flow.
-
-    **Configure:** Set discovery questions, qualification criteria, recommendation rules, objection responses, and closing strategies. Send qualified leads to your CRM via webhook.
-  </Card>
-
   <Card title="Book Appointment" icon="calendar">
-    Let customers book appointments directly in the chat. Supports Calendly, Cal.com, HubSpot, or any custom booking link. Opens a booking modal inside the chat widget.
-
-    **Triggers on:** "book", "schedule", "appointment", "meeting", "demo", "consultation", or soft patterns like "can we talk?" and "let's discuss".
-
-    **Configure:** Select your calendar provider, set the booking URL, and optionally collect contact info before showing the calendar.
+    Opens your booking calendar inside the chat.
   </Card>
-
+  <Card title="Track Order Status" icon="truck">
+    Looks up a real order and reports where it is.
+  </Card>
   <Card title="Reschedule / Cancel" icon="calendar-xmark">
-    Help customers reschedule or cancel existing appointments. Provides instructions and links for managing their booking.
-
-    **Triggers on:** "reschedule", "change the date", "move appointment", "cancel".
-
-    **Configure:** Set reschedule instructions, add a direct reschedule link, and provide support contact details.
+    Explains how to change an existing appointment.
   </Card>
-
-  <Card title="Escalate to Human" icon="headset">
-    Transfer complex queries to your human support team when the AI can't fully resolve the issue. Notifies your team via email, Slack, or webhook.
-
-    **Triggers on:** Complex queries the agent can't resolve, or when a customer explicitly asks to speak with a human.
-
-    **Configure:** Choose notification method (email, Slack, or webhook) and set the escalation message shown to the customer.
-  </Card>
-
-  <Card title="Raise Ticket" icon="ticket">
-    Create support tickets in Zendesk, Freshdesk, Jira, or via email. Collects issue details from the conversation and creates a structured ticket.
-
-    **Triggers on:** "raise a ticket", "create an issue", "submit a complaint", "report a problem", "having an issue".
-
-    **Configure:** Choose your integration (email, Zendesk, Freshdesk, Jira, or custom webhook), set which fields to collect, and configure notification emails.
-  </Card>
-
   <Card title="Submit Feedback" icon="star">
-    Collect structured feedback from customers. Supports star ratings and custom survey questions.
-
-    **Triggers on:** Customer asks to provide feedback or review.
-
-    **Configure:** Set rating scale (5-star or 10-point), add custom feedback questions, and optionally send results to an external endpoint.
-  </Card>
-
-  <Card title="Track Order" icon="truck">
-    Help customers check their order status and delivery information. Integrates with Shiprocket, Delhivery, or any custom API.
-
-    **Triggers on:** "track my order", "where is my order", "order status", "delivery status", "when will my order arrive".
-
-    **Configure:** Choose your integration (Shiprocket, Delhivery, custom API, or manual instructions), provide API credentials, and map response fields.
-  </Card>
-
-  <Card title="Send to Webhook" icon="webhook">
-    Send conversation data to external services like Zapier or Make. Useful for custom automations and integrations.
-
-    **Configure:** Set the webhook URL, choose the trigger event (after each message, when a lead is captured, or on conversation end), and add custom headers if needed.
-  </Card>
-
-  <Card title="Send Follow-up Email" icon="envelope">
-    Automatically send follow-up emails after conversations end. Requires the customer's email address.
-
-    **Configure:** Choose your email provider (Resend or SendGrid), set sender details, and create an email template with placeholders for the customer's name and conversation summary.
+    Collects a rating and any questions you add.
   </Card>
 </CardGroup>
 
-## Enabling and Configuring Actions
+Some actions run as a **form** inside the chat; others are **conversational**, asking one question at a time and remembering the answers.
+
+---
+
+### Raise Support Ticket
+
+**Form.** For "something is broken", complaints, and anything needing a person.
+
+**Where the ticket goes** — pick one:
+
+| Integration | Notes |
+|---|---|
+| **Email notification** | Free. Emails go to the address you set. |
+| **Zendesk** | Needs your subdomain, email and API token |
+| **Freshdesk** | Needs your domain and API key |
+| **Jira** | Needs your host, project key and credentials |
+| **Custom webhook** | Zapier, Make, or your own endpoint |
+
+**Also configurable:** which fields to collect (name, email, phone), whether the customer picks a **priority** (Low / Medium / High / Urgent), a default category, and extra custom fields.
+
+<Note>
+Ticket emails are sent from a verified AgntLabs address, with **reply-to** set to your notification email — so replying to a ticket notification reaches you, not us.
+</Note>
+
+<Warning>
+If you choose **Custom webhook** and the webhook fails, the customer is still shown a success message. The ticket is saved to your dashboard either way, so nothing is lost, but your team may not get the notification. Check Conversations if you rely on webhook delivery.
+</Warning>
+
+---
+
+### Lead Capture
+
+**Conversational.** Collects contact details across several turns without a form.
+
+**Collect:** name, email, phone, company — plus any custom fields you define.
+
+You can also set the **completion message** shown once details are captured.
+
+Captured leads appear under the **Leads** tab in [Conversations](/dashboard/conversations), where you can mark each one New, Contacted, Converted or Lost.
+
+<Note>
+This fires when a customer asks your team to reach out or offers their details. It does **not** fire on pricing or feature questions — those get answered from your knowledge base — and it does not fire when someone wants to book a call. That is Book Appointment.
+</Note>
+
+---
+
+### Book Appointment
+
+**Form.** Opens your calendar inside the chat, so the customer never leaves the conversation.
+
+**Calendar platforms:** Calendly, Cal.com, HubSpot Meetings, or any custom booking link.
+
+**Also configurable:** the modal title and description, and whether to collect contact details *before* showing the calendar.
+
+<Tip>Collecting contact details first means you keep the lead even if the customer does not finish booking.</Tip>
+
+---
+
+### Track Order Status
+
+**Conversational.** Asks for an order number and reports its status.
+
+**How to look orders up:**
+
+| Option | Use when |
+|---|---|
+| **Your Order API** | You have your own endpoint. GET (order ID as query param) or POST (in the body), with an API key header. |
+| **Shiprocket** | You ship through Shiprocket |
+| **Delhivery** | You ship through Delhivery |
+| **Custom webhook** | Anything else |
+| **Manual** | You have no integration — shows your contact instructions instead |
+
+<Warning>
+**AgntLabs cannot verify that the person asking owns the order.** A customer who supplies a valid order number is shown its status. If your order numbers are guessable or sequential, treat tracking status as public information.
+</Warning>
+
+---
+
+### Reschedule / Cancel
+
+**Form.** Handles "can I move my appointment?"
+
+It gives instructions and your contact details rather than opening a new booking form.
+
+<Note>
+This is intentional. On Calendly's free plan there is no API access to an existing booking's reschedule link, so opening a fresh booking form would create a *second* appointment without cancelling the first. Pointing customers at the Reschedule button in their own confirmation email is the only reliable route. Chatbase and Intercom do the same thing.
+</Note>
+
+**Configure:** your reschedule instructions, support email and support phone.
+
+---
+
+### Submit Feedback
+
+**Conversational.** Collects a rating and anything else you ask for.
+
+**Configure:** rating scale (1–5 stars or 1–10), custom questions, and an optional endpoint to forward results to.
+
+Ratings show in the **Rating** column in Conversations and feed the **CSAT** metric on Home and Analytics.
+
+---
+
+## Setting one up
 
 <Steps>
-  <Step title="Open Agent Settings">
-    Go to your dashboard and select the agent you want to configure.
+  <Step title="Open Actions">
+    Pick the agent you are configuring from the selector at the top.
   </Step>
-  <Step title="Go to the Actions Tab">
-    Click on the **Actions** tab to see all available actions.
+  <Step title="Toggle an action on">
+    Watch your plan's limit — the toggle refuses once you are at it.
   </Step>
-  <Step title="Enable an Action">
-    Toggle on the actions you want to use. Remember your plan determines how many actions you can enable at once.
+  <Step title="Configure it">
+    Click the action to open its settings. Required fields are marked; an action with an empty required field will not work.
   </Step>
-  <Step title="Configure Settings">
-    Click on an enabled action to open its configuration panel. Fill in the required fields — each action has different options depending on what it does.
-  </Step>
-  <Step title="Save and Test">
-    Save your configuration and use the [test page](/agent/testing-and-deploying) to verify the action triggers correctly.
+  <Step title="Test it">
+    Go to **Your Agents** and ask naturally — "can I book a call next week?" — not with keywords. If it does not fire, rephrase the way a customer would.
   </Step>
 </Steps>
 
-<Warning>Actions use AI intent detection, not exact keyword matching. Test thoroughly to make sure your agent triggers actions at the right times.</Warning>
+<Note>
+**Editors** can manage actions. **Viewers** cannot — the toggles are disabled for them. See [Team members](/account/team).
+</Note>
+
+## Custom actions
+
+Below the built-in grid, the **Custom Actions** section lists any actions defined specifically for your account.

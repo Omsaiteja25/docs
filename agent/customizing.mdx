@@ -1,54 +1,112 @@
 ---
 title: "Customizing Your Agent"
-description: "Configure your agent's appearance, welcome message, tone, and branding."
+description: "The Personality and Appearance tabs: tone, greeting, colour, logo and position."
 ---
 
-# Customizing Your Agent
+**Customize** controls how your agent sounds and how it looks on your website. Two tabs, with a live preview beside them — every change shows in the preview before you save.
 
-After creating your agent and adding sources, you can customize how it looks and communicates with your customers.
+Pick the agent you are editing from the selector at the top.
 
-## Welcome Message
+## Personality
 
-The welcome message is the first thing customers see when they open the chat widget. Use it to set expectations and guide the conversation.
+### Tone
 
-**Example:** "Hi! I'm the support assistant for Acme Co. Ask me anything about our products, shipping, or returns."
+Six options, each shaping how the agent writes:
 
-<Tip>Keep your welcome message short and specific. Tell customers what topics your agent can help with so they ask the right questions.</Tip>
+| Tone | Reads as |
+|---|---|
+| **Professional** | Clear and businesslike |
+| **Friendly** | Warm and conversational |
+| **Casual** | Relaxed, everyday language |
+| **Formal** | Precise and respectful |
+| **Empathetic** | Leads with understanding |
+| **Technical** | Detailed and exact |
 
-## Theme
+### Welcome message
 
-Choose a visual theme for your chat widget:
+The first thing a visitor sees when the chat opens. Say what your agent can help with, so people ask the right things.
 
-- **Light** — Clean white background, ideal for light-colored websites
-- **Dark** — Dark background, good for sites with darker color schemes
-- **Brand** — Uses your brand colors for a fully integrated look
+**Example:** "Hi! I'm the support assistant for Acme Co. Ask me anything about our products, shipping or returns."
 
-## Agent Name and Logo
+### Input placeholder
 
-Give your agent a custom name and upload a logo that appears in the chat widget header. This helps your agent feel like a natural part of your brand.
+The grey hint text inside the message box.
 
-<Note>Custom agent name and logo are available on **Pro** and **Elite** plans.</Note>
+### Teaser message
 
-## Tone Settings
+A small prompt shown beside the closed chat button, to invite people to open it.
 
-Adjust how your agent communicates:
+### Reply time
 
-- **Professional** — Formal, business-appropriate language
-- **Friendly** — Conversational and approachable
-- **Concise** — Short, direct answers
+Text shown under your agent's name, such as "Typically replies instantly". Leave it empty and the widget shows **Online** instead.
 
-Choose the tone that matches your brand voice and customer expectations.
+<Note>AgntLabs will not invent a default here — an empty field means no speed claim is made on your behalf.</Note>
 
-## Plan-Based Customization Limits
+### The "AI Agent" label
 
-Some customization options depend on your plan:
+A small badge beside your agent's name telling visitors they are talking to software. On by default.
 
-| Feature | Free | Standard | Pro | Elite |
-|---------|------|----------|-----|-------|
-| Welcome Message | Yes | Yes | Yes | Yes |
-| Theme Selection | Yes | Yes | Yes | Yes |
-| Custom Name & Logo | No | No | Yes | Yes |
-| Agents | 1 | 1 | 2 | 3 |
-| Team Members | 1 | 1 | 3 | 6 |
+<Warning>Some regions legally require disclosure that a customer is talking to an AI. Check your obligations before turning this off.</Warning>
 
-For a full comparison of all plan features, see [Plans & Billing](/billing/plans).
+### Support email
+
+Where escalations go when the agent hands off to a person.
+
+## Appearance
+
+### Theme
+
+**Light** or **Dark**. Available on every plan.
+
+<Note>
+An older **Brand** theme was retired. Agents that used it were moved to Light with their purple kept, so nothing changed visually.
+</Note>
+
+### Brand colour <Icon icon="lock" /> Starter and above
+
+One hex code drives the header, the chat button, your message bubbles and the send button.
+
+**Text on your colour** decides the text drawn on top of it:
+
+- **Auto** — picked from the colour's brightness (recommended)
+- **White** / **Black** — force one
+
+AgntLabs measures the contrast and warns you if your choice is hard to read.
+
+### Logo <Icon icon="lock" /> Starter and above
+
+Appears in the chat header. Uploaded and served from your account.
+
+### Chat button position
+
+Two toggles combining into four positions:
+
+- **Side** — Left or Right
+- **Height** — Top or Bottom
+
+Bottom-right is the usual choice.
+
+### "Powered by AgntLabs" <Icon icon="lock" /> Pro and above
+
+Free and Starter widgets carry a small "Powered by AgntLabs AI" line. Pro and Elite can remove it.
+
+## What each plan unlocks
+
+| Feature | Free | Starter | Pro | Elite |
+|---|:-:|:-:|:-:|:-:|
+| Tone, welcome, teaser, reply time | ✅ | ✅ | ✅ | ✅ |
+| Light / Dark theme | ✅ | ✅ | ✅ | ✅ |
+| Chat button position | ✅ | ✅ | ✅ | ✅ |
+| Brand colour | — | ✅ | ✅ | ✅ |
+| Logo | — | ✅ | ✅ | ✅ |
+| Remove "Powered by" | — | — | ✅ | ✅ |
+
+<Note>
+On a shared account, what is unlocked comes from the **agent owner's** plan, not yours. A team member on a Free personal account editing an Elite account's agent gets the Elite options.
+</Note>
+
+## After you save
+
+Changes reach live widgets on their own — you do not need to re-copy your embed code. Give browser caches a few minutes.
+
+<Tip>Test in a private window if you have visited your own site recently.</Tip>

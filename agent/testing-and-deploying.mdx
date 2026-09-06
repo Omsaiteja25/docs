@@ -1,76 +1,121 @@
 ---
-title: "Testing and Deploying"
-description: "Test your agent before going live, then embed it on your website with a widget or iframe."
+title: "Deploying Your Agent"
+description: "Test your agent, then add it to your website with one script tag."
 ---
 
-# Testing and Deploying
+## Test first
 
-Before putting your agent in front of customers, use the built-in test page to verify it works correctly. Then deploy with a single code snippet.
+Testing happens on the **Your Agents** page — the chat pane on the left talks to the selected agent through the same pipeline your customers use.
 
-## Testing Your Agent
+<Note>
+There is no longer a separate Test page. `/dashboard/test` now redirects to **Your Agents**, where testing sits next to the settings you are adjusting.
+</Note>
 
-Every agent has a **Test** page in the dashboard. This gives you a live chat interface connected to your agent — identical to what your customers will see.
+Worth checking before you go live:
 
-### What to Check
+- **Your top questions** — are the answers accurate?
+- **Off-topic questions** — it should decline, not improvise
+- **Each enabled action** — ask naturally, not in keywords
+- **Tone** — does it sound like your brand?
+- **Vague questions** — does it ask a sensible follow-up?
 
-- **Common questions** — Ask the questions your customers ask most. Are the answers accurate and helpful?
-- **Edge cases** — Try vague or unusual questions. Does the agent handle them gracefully or give confusing responses?
-- **Actions** — If you've enabled actions (like ticket creation or appointment booking), test each one by using natural trigger phrases
-- **Out-of-scope questions** — Ask something unrelated to your business. The agent should politely redirect rather than making up an answer
-- **Tone and style** — Make sure the responses match the tone you configured
+<Tip>If answers are thin, the fix is almost always more knowledge, not different settings. Add sources or Q&A pairs and publish again.</Tip>
 
-<Tip>After testing, if answers aren't good enough, go back and add more source material. More specific content leads to better responses.</Tip>
+## Deploy
 
-## Deploying Your Agent
+Open **Deploy**, choose your agent, then your platform. AgntLabs generates the snippet with your agent ID already in it.
 
-Once you're satisfied with testing, deploy your agent by embedding it on your website. You have two options.
+<Warning>
+Copy the snippet from the Deploy page, not from these docs. It carries your real agent ID and the current widget version — the version string is what stops browsers serving your visitors a stale copy of the widget after an update.
+</Warning>
 
-### Option 1: Chat Widget (Recommended)
+### Website (recommended)
 
-The chat widget adds a floating chat bubble to the bottom-right corner of your site. Customers click it to open a conversation.
-
-To embed the widget, copy the script tag from your agent's **Deploy** section and paste it before the closing `</body>` tag of your website:
+A floating chat button in the corner of every page.
 
 ```html
-<script
-  src="https://agntlabs.ai/embed/widget.js"
-  data-bot-id="YOUR_BOT_ID"
-  defer>
+<!-- AgntLabs AI Widget -->
+<script>
+  window.AgntlabsConfig = {
+    botId: "YOUR_AGENT_ID",
+    apiUrl: "https://agntlabs.ai"
+  };
 </script>
+<script src="https://agntlabs.ai/embed/widget.js?v=1.0.20" defer></script>
 ```
 
-Replace `YOUR_BOT_ID` with your actual bot ID from the dashboard.
+<Steps>
+  <Step title="Copy the snippet from Deploy" />
+  <Step title="Paste it before the closing </body> tag" />
+  <Step title="Save and reload your site" />
+  <Step title="Click the chat button to check it works" />
+</Steps>
 
-The widget works on any website — WordPress, Shopify, Squarespace, Webflow, or any custom-built site.
+### WordPress
 
-### Option 2: Iframe Embed
+<Steps>
+  <Step title="Go to Appearance → Theme Editor" />
+  <Step title="Open footer.php, or use a Custom HTML widget" />
+  <Step title="Paste the code before the closing </body> tag" />
+  <Step title="Click Update File" />
+</Steps>
 
-If you want to embed the chat directly into a page (instead of a floating bubble), use an iframe:
+### Shopify
 
-```html
-<iframe
-  src="https://agntlabs.ai/chat/YOUR_BOT_ID"
-  width="400"
-  height="600"
-  style="border: none;">
-</iframe>
+<Steps>
+  <Step title="Go to Online Store → Themes → Actions → Edit code" />
+  <Step title="Open theme.liquid" />
+  <Step title="Scroll to the bottom and paste before </body>" />
+  <Step title="Click Save" />
+</Steps>
+
+### Wix and Squarespace
+
+**Wix:** Settings → Custom Code → Add Custom Code. Set *Place Code in* to **Body – end**, paste, and Apply.
+
+**Squarespace:** Settings → Advanced → Code Injection → **Footer**. Paste and save.
+
+### React / Next.js
+
+Deploy generates a ready component. Create a file, paste it in, and render it from your layout:
+
+```jsx
+import AgntLabsWidget from './AgntLabsWidget';
+
+export default function Layout({ children }) {
+  return (
+    <>
+      {children}
+      <AgntLabsWidget />
+    </>
+  );
+}
 ```
 
-This is useful for dedicated support pages or help centers where you want the chat to be a visible part of the page layout.
+<Note>The generated component includes `'use client'`. Keep it — without it the widget will not run in the Next.js App Router.</Note>
 
-### Choosing Between Widget and Iframe
+## After deploying
 
-| Feature | Widget | Iframe |
-|---------|--------|--------|
-| Placement | Floating bubble (bottom-right) | Inline on a specific page |
-| Visibility | Always available across your site | Only where you place it |
-| Best for | General website support | Dedicated help/support pages |
-| Setup | Single script tag, site-wide | Placed per page as needed |
+Settings changes reach live widgets on their own. Change your colour, greeting or tone in [Customize](/agent/customizing) and it takes effect without re-copying the snippet.
 
-<Note>Both embed options connect to the same agent and use the same knowledge base and configuration. Choose based on where and how you want the chat to appear.</Note>
+Knowledge changes need a **Publish**. Adding a source is not enough on its own.
 
-## After Deploying
+## Checking it worked
 
-- Monitor your agent's performance from the [Analytics dashboard](/analytics/overview)
-- Update sources and Q&A pairs as your product evolves
-- Review conversations periodically to spot areas where your agent could improve
+1. Open your site in a private window
+2. The chat button should appear in the position you configured
+3. Send a message
+4. Open **Conversations** — it should be there, with the channel recorded
+
+If the button does not appear:
+
+- Confirm the snippet is before `</body>`, not in `<head>`
+- Check the browser console for errors
+- Clear your cache, or use a private window
+- Confirm the agent is **published**, not still a draft
+
+## An inline (iframe) embed
+
+Not available yet. An iframe option exists in the product's history but pointed at a page that was never built, so it has been hidden rather than left to render an empty box on a live site.
+
+For now, the floating widget is the supported way to put an agent on a website.

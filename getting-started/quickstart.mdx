@@ -1,59 +1,79 @@
 ---
 title: "Quickstart"
-description: "Create and deploy your first AI support agent in under 5 minutes."
+description: "Create, publish and deploy your first AI agent."
 ---
 
-# Quickstart
-
-This guide walks you through creating your first AI agent — from sign-up to a working embed on your website.
+From sign-up to a working agent on your website.
 
 <Steps>
-  <Step title="Sign Up">
-    Go to [agntlabs.ai/signup](https://agntlabs.ai/signup) and create your account. You can start on the **Free plan** with 100 messages per month — no credit card required.
+  <Step title="Sign up">
+    Go to [agntlabs.ai/signup](https://agntlabs.ai/signup). The **Free** plan gives you 100 messages a month and one agent — no card required.
   </Step>
 
-  <Step title="Create an Agent">
-    From your dashboard, click **Create Agent**. Give your agent a name — this is what your customers will see in the chat widget header.
+  <Step title="Create an agent">
+    Open **Your Agents** and click **Create Agent**. You get a draft immediately, with the test chat on the left and its configuration on the right.
+
+    <Note>You can only have one unfinished draft at a time. Creating a second replaces the first, and AgntLabs warns you before it does.</Note>
   </Step>
 
-  <Step title="Add Sources">
-    Train your agent by adding knowledge sources. You can combine multiple source types:
+  <Step title="Fill in Identity">
+    Open the **Identity** section and set:
 
-    - **Files** — Upload PDFs, DOCX, or TXT files (up to 5 MB on Free, up to 200 MB on Elite)
-    - **Website URLs** — Paste a URL and the agent will crawl and learn from its content
-    - **Q&A Pairs** — Add specific question-answer pairs for precise control over responses
+    - **Name** — what you call it in the dashboard
+    - **Business name** — the name it uses for your business
+    - **Role** — a job title, like "Appointment booker"
+    - **Goal** — what a good conversation achieves
 
-    <Tip>Start with your FAQ page or help center content for the fastest results.</Tip>
+    Press **Save**.
   </Step>
 
-  <Step title="Customize">
-    Configure how your agent looks and behaves:
+  <Step title="Add knowledge">
+    Open **Knowledge base** and add sources. Four kinds, mix as you like:
 
-    - **Welcome message** — The first thing customers see when the chat opens
-    - **Theme** — Choose light, dark, or brand-colored styling
-    - **Tone** — Adjust how formal or casual your agent sounds
+    - **Files** — PDF, Word or plain text, up to 4 MB each
+    - **Text** — paste a policy, an FAQ, a page of notes
+    - **Websites** — add a URL and the pages get read for you
+    - **Q&A** — a question customers actually ask, with the answer you want given
 
-    You can always update these settings later from the dashboard.
+    <Tip>Start with your FAQ or help centre. That is usually the fastest route to a useful agent.</Tip>
   </Step>
 
-  <Step title="Test Your Agent">
-    Use the built-in **Test** page in your dashboard to chat with your agent before deploying. Ask it questions your customers would ask to make sure the responses are accurate.
+  <Step title="Publish">
+    Press **Publish** in the Knowledge base panel.
 
-    <Note>If answers aren't accurate enough, add more source material or Q&A pairs to improve them.</Note>
+    This is the step that matters. A source that has been added but not published has no vectors behind it — your agent cannot answer from it yet. Publishing reads each source, splits it into chunks, embeds them, and turns your draft into a live agent.
+  </Step>
+
+  <Step title="Test it">
+    Use the chat pane on the left of the same page. Ask what your customers would ask.
+
+    Try an off-topic question too — your agent should decline politely rather than invent something.
+  </Step>
+
+  <Step title="Customize (optional)">
+    **Customize** sets the tone, welcome message, colour, logo and where the chat button sits. See [Customizing your agent](/agent/customizing).
   </Step>
 
   <Step title="Deploy">
-    Go to the **Deploy** section and copy your embed code. You have two options:
+    Go to **Deploy**, pick your platform and copy the snippet. For a plain website, paste it before the closing `</body>` tag:
 
-    - **Widget** — A floating chat bubble on your site (recommended)
-    - **Iframe** — Embed the chat directly into a page
+    ```html
+    <!-- AgntLabs AI Widget -->
+    <script>
+      window.AgntlabsConfig = {
+        botId: "YOUR_AGENT_ID",
+        apiUrl: "https://agntlabs.ai"
+      };
+    </script>
+    <script src="https://agntlabs.ai/embed/widget.js?v=1.0.20" defer></script>
+    ```
 
-    Paste the code into your website's HTML and your agent is live.
+    <Warning>Copy the snippet from the Deploy page rather than this example — it carries your real agent ID and the current widget version.</Warning>
   </Step>
 </Steps>
 
-## What's Next?
+## What next
 
-- Learn more about [adding and managing sources](/agent/creating-your-first-agent)
-- Set up [actions](/agent/actions) like ticket creation, appointment booking, and order tracking
-- Explore your [analytics dashboard](/analytics/overview) to monitor performance
+- Add [actions](/agent/actions) so your agent can raise tickets, book appointments or track orders
+- Watch [Conversations](/dashboard/conversations) to read real transcripts
+- Check [Analytics](/analytics/overview) for the questions your agent could not answer

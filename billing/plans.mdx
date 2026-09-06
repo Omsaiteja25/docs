@@ -1,68 +1,138 @@
 ---
 title: "Plans & Billing"
-description: "Compare plans, understand limits, and learn how to upgrade."
+description: "Compare plans, understand your limits, and manage your subscription."
 ---
 
-# Plans & Billing
+Four plans. Start free, upgrade when you hit something.
 
-Agntlabs.ai offers four plans to fit different business sizes and needs. Start free and upgrade as you grow.
+## Comparison
 
-## Plan Comparison
-
-| Feature | Free | Standard | Pro | Elite |
-|---------|------|----------|-----|-------|
-| **Price** | $0/mo | $50/mo | $180/mo | $500/mo |
-| **Messages/month** | 100 | 1,500 | 12,000 | 50,000 |
+| | Free | Starter | Pro | Elite |
+|---|:-:|:-:|:-:|:-:|
+| **Price** | $0 | $50/mo | $180/mo | $500/mo |
+| **Messages / month** | 100 | 1,000 | 8,000 | 30,000 |
 | **Agents** | 1 | 1 | 2 | 3 |
-| **Actions** | 1 | 3 | 5 | 8 |
-| **Max File Size** | 5 MB | 50 MB | 100 MB | 200 MB |
-| **Data Retention** | 30 days | 30 days | 90 days | 180 days |
-| **Team Members** | 1 | 1 | 3 | 6 |
-| **Custom Name & Logo** | No | No | Yes | Yes |
-| **Analytics** | Basic | Basic + Performance | + Insights | + Sentiment + ROI |
+| **Enabled actions** | 1 | 3 | 5 | 8 |
+| **Account storage** | 5 MB | 50 MB | 100 MB | 200 MB |
+| **Q&A pairs** | 1,000 | 1,500 | 3,000 | 5,000 |
+| **Pages per crawl** | 25 | 25 | 50 | 50 |
+| **Team seats** | 1 | 1 | 3 | 6 |
+| **Data retention** | 30 days | 30 days | 90 days | 180 days |
+| **Channels (Slack)** | — | ✅ | ✅ | ✅ |
+| **Brand colour & logo** | — | ✅ | ✅ | ✅ |
+| **Remove "Powered by"** | — | — | ✅ | ✅ |
+| **Analytics → Performance** | — | ✅ | ✅ | ✅ |
 
-## Message Allocation
+Annual billing is available at a discount — see [agntlabs.ai/pricing](https://agntlabs.ai/pricing).
 
-Each plan has a monthly message limit shared across all your agents.
+## What the limits actually mean
 
-- **Free:** 100 messages for your single agent
-- **Standard:** 1,500 messages for your single agent
-- **Pro:** 12,000 messages split across up to 2 agents (6,000 per agent by default). Custom allocation is available.
-- **Elite:** 50,000 messages split across up to 3 agents. Custom allocation is available.
+<AccordionGroup>
+  <Accordion title="Messages">
+    Counted across your whole account, not per agent. Resets on the first of each month.
 
-<Note>A "message" counts each customer message that your agent responds to. System messages and greetings do not count toward your limit.</Note>
+    A message is a customer message your agent responds to.
+  </Accordion>
 
-## What Happens When You Hit the Limit
+  <Accordion title="Storage">
+    The **total** across every agent in your account — not per agent, and not a per-file cap.
 
-When your agent reaches its monthly message limit:
+    Every plan has a separate hard limit of **4 MB per file**, which cannot be raised. See [Knowledge base](/agent/knowledge-base).
+  </Accordion>
 
-- New customer messages receive a polite fallback response indicating the agent is temporarily unavailable
-- Your existing conversation data and agent configuration remain intact
-- The limit resets at the start of your next billing cycle
+  <Accordion title="Agents">
+    Published agents only. An unfinished **draft** does not count, so you can always build the next one before deciding.
+  </Accordion>
 
-<Tip>Monitor your usage from the Analytics dashboard so you can upgrade before hitting your limit.</Tip>
+  <Accordion title="Actions">
+    How many actions can be **enabled at once**, per agent. Switching one off frees the slot.
+  </Accordion>
 
-## How to Upgrade
+  <Accordion title="Seats">
+    Including you. Pro's 3 seats means you plus two colleagues. See [Team members](/account/team).
+  </Accordion>
 
-1. Go to your **Dashboard**
-2. Navigate to **Settings** > **Billing**
-3. Select the plan you want to upgrade to
-4. Enter your payment details
-5. Your new limits take effect immediately
+  <Accordion title="Data retention">
+    How long conversations and analytics are kept. Export anything you need beyond it from [Conversations](/dashboard/conversations).
+  </Accordion>
+</AccordionGroup>
 
-## Choosing the Right Plan
+## Hitting your message limit
+
+- New customer messages get a polite fallback saying the agent is temporarily unavailable
+- Your agents, knowledge and configuration are untouched
+- It resets at the start of your next billing month
+
+<Tip>Your usage meter is on **Account → Billing & plans**, alongside your storage meter. Check it before you are close.</Tip>
+
+## The Account page
+
+Click your name at the bottom of the sidebar. Three tabs:
+
+### Profile
+
+Your full name and email address.
+
+### Billing & plans
+
+- **Messages this month** — used against your plan's limit
+- **Storage** — used across every agent
+- All four plans, with upgrade buttons
+- **Manage billing** — payment method, invoices and cancellation
+
+### Settings
+
+- **Weekly summary email** — a digest of your agents' activity, on or off
+- **Delete account** — permanent
+
+## Upgrading
+
+<Steps>
+  <Step title="Open Account → Billing & plans" />
+  <Step title="Pick a plan and click Upgrade" />
+  <Step title="Complete checkout">
+    Payments are handled by Lemon Squeezy.
+  </Step>
+  <Step title="Your new limits apply straight away" />
+</Steps>
+
+## Managing or cancelling
+
+**Manage billing** opens the Lemon Squeezy customer portal, where you can update your card, download invoices and cancel.
+
+<Warning>
+**The portal link expires after 24 hours.** If you bookmarked it or left the tab open overnight, it will not work. Go back to **Account → Billing & plans** and click **Manage billing** again for a fresh one.
+</Warning>
+
+Cancelling leaves you access until the end of the period you have paid for, then moves you to Free.
+
+## Refunds
+
+If a payment is refunded, access is revoked and the subscription cancelled automatically. Your data stays under Free plan limits.
+
+## Deleting your account
+
+**Account → Settings → Delete account**.
+
+This submits a deletion **request** rather than wiping everything on the spot. The button then reads *Requested*, showing the date, and you get an email when it is done. Once complete it is permanent — agents, knowledge, conversations and analytics all go.
+
+<Warning>
+Deleting your account does **not** cancel an active subscription on its own. Cancel from **Billing & plans** first if you want billing to stop immediately.
+</Warning>
+
+## Which plan
 
 <CardGroup cols={2}>
   <Card title="Free" icon="seedling">
-    **Best for:** Trying out Agntlabs.ai. Get a feel for the product with 100 messages/month and 1 action.
+    Trying it out. 100 messages, one agent, one action — enough to see whether it answers your questions well.
   </Card>
-  <Card title="Standard" icon="building">
-    **Best for:** Small businesses handling moderate support volume. 1,500 messages/month with 3 actions covers most common needs.
+  <Card title="Starter" icon="building">
+    A small business with steady support volume. Your own colour and logo, Slack, and the Performance analytics that tell you what to fix.
   </Card>
   <Card title="Pro" icon="rocket">
-    **Best for:** Growing businesses that need multiple agents, more actions, and deeper analytics. Custom name and logo for brand consistency.
+    Two agents, a team of three, 90-day history, and no "Powered by" line.
   </Card>
   <Card title="Elite" icon="crown">
-    **Best for:** High-volume businesses that need maximum capacity, all 8 actions, full analytics including sentiment and ROI tracking, and 180-day data retention.
+    Highest volume, three agents, six seats, all eight actions and 180-day retention.
   </Card>
 </CardGroup>

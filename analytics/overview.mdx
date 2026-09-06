@@ -1,73 +1,86 @@
 ---
-title: "Analytics Overview"
-description: "Track your agent's performance with metrics on messages, conversations, and customer engagement."
+title: "Analytics"
+description: "Resolution rate, deflection, CSAT and the questions your agent could not answer."
 ---
 
-# Analytics Overview
+**Analytics** answers two questions: how well is my agent answering, and where does it need help. One page, two tabs, per agent, over a date range you choose.
 
-The analytics dashboard shows you how your agent is performing — message volume, conversation quality, and customer engagement trends. What you can see depends on your plan.
+## Plan access
 
-## Analytics Features by Plan
+| Tab | Free | Starter | Pro | Elite |
+|---|:-:|:-:|:-:|:-:|
+| **Overview** | ✅ | ✅ | ✅ | ✅ |
+| **Performance** | — | ✅ | ✅ | ✅ |
 
-| Feature | Free | Standard | Pro | Elite |
-|---------|------|----------|-----|-------|
-| Basic Metrics | Yes | Yes | Yes | Yes |
-| Performance | No | Yes | Yes | Yes |
-| Insights | No | No | Yes | Yes |
-| Sentiment Analysis | No | No | No | Yes |
-| ROI Tracking | No | No | No | Yes |
+<Note>
+On a shared account the tabs follow the **agent owner's** plan, not yours. A member of an Elite account sees both tabs even if their own account is Free.
+</Note>
 
-### Basic Metrics (All Plans)
+## Overview
 
-Available on every plan, including Free. Gives you a high-level view of your agent's activity:
+### The four metrics
 
-- **Total messages** — How many messages your agent has handled
-- **Total conversations** — Number of unique chat sessions
-- **Messages over time** — Daily/weekly trends
+| Metric | What it means |
+|---|---|
+| **Resolution rate** | Share of completed conversations where the customer got what they came for |
+| **Deflection** | Off-topic questions turned away |
+| **CSAT** | Share of rated conversations rated positively |
+| **Avg response** | How long your agent takes to reply, in seconds |
 
-### Performance (Standard and above)
+<Note>
+A dash means no data, not zero. AgntLabs never prints a 0 or a 100 for a metric it could not compute — an empty set is reported as empty.
+</Note>
 
-Deeper metrics on how well your agent is doing:
+### How conversations ended
 
-- **Response accuracy** — How often the agent provides relevant answers
-- **Action completion rates** — How often triggered actions are successfully completed
-- **Average conversation length** — Number of messages per session
+The same five outcomes as the [Home dashboard](/dashboard/home): **Auto-resolved**, **Escalated**, **Gap**, **Deflected**, **Abandoned**.
 
-### Insights (Pro and above)
+Only completed conversations count. Open conversations are named separately — "12 still open, not counted yet" — rather than being silently folded in.
 
-Patterns and trends to help you improve:
+### Resolution over time
 
-- **Top questions** — Most frequently asked questions by your customers
-- **Unanswered queries** — Questions your agent couldn't answer well (signals where to add more training data)
-- **Peak usage times** — When your customers are most active
+Resolution rate day by day. Days with no completed conversation are skipped rather than drawn as zero, which would look like a collapse in quality on a quiet day.
 
-### Sentiment Analysis (Elite only)
+### Channels
 
-Understand how customers feel during conversations:
+Where your conversations came from. Conversations predating channel tracking show as **Not recorded**.
 
-- **Sentiment scoring** — Positive, neutral, or negative tone per conversation
-- **Sentiment trends** — Track customer satisfaction over time
+## Performance <Icon icon="lock" /> Starter and above
 
-### ROI Tracking (Elite only)
+This tab is about fixing things.
 
-Measure the business impact of your AI agent:
+### Needs attention
 
-- **Support ticket deflection** — Conversations resolved without human intervention
-- **Cost savings** — Estimated savings compared to human support handling the same volume
+The questions your agent could not answer, ranked, each labelled with why:
 
-## Using the Dashboard
+- **No source covers this** — nothing relevant was retrieved. You need to **add** a source.
+- **Answer incomplete** — a source came back but did not carry the answer. You need to **edit** one.
 
-Access analytics from the **Analytics** tab in your dashboard. Use the date range picker to filter data by time period. All metrics update in near real-time.
+Click any row to open the Knowledge base panel on the **Q&A** tab with that question pre-filled. Write the answer, publish, done.
 
-<Tip>Check the "Unanswered queries" report regularly (available on Pro and above). It's the fastest way to find gaps in your training data and improve your agent's accuracy.</Tip>
+### Gaps over time
 
-## Data Retention
+Unanswered questions per day. What you want to see is this line trending down as you answer them.
 
-Analytics data is retained based on your plan:
+### Source performance
 
-| Plan | Data Retention |
-|------|----------------|
+Which of your sources are associated with resolved conversations — in other words, which material is actually earning its place.
+
+## Test chats are excluded here
+
+Analytics measures **customer** conversations. Your own testing is left out so it cannot flatter or distort your quality numbers.
+
+That is why a new account can show a full picture on Home and an empty Performance tab: you have conversations, but no customer ones yet.
+
+<Tip>
+The most valuable habit in the product: open **Performance**, read **Needs attention**, turn each one into a Q&A pair, publish. Every pass makes your agent measurably better.
+</Tip>
+
+## Data retention
+
+| Plan | Retention |
+|---|---|
 | Free | 30 days |
-| Standard | 30 days |
+| Starter | 30 days |
 | Pro | 90 days |
 | Elite | 180 days |

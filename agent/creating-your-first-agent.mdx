@@ -1,83 +1,109 @@
 ---
-title: "Creating Your First Agent"
-description: "How to create an AI agent and add training data from files, websites, and Q&A pairs."
+title: "Creating an Agent"
+description: "The Your Agents page: identity, instructions, testing and publishing."
 ---
 
-# Creating Your First Agent
+Everything about an agent lives on one page. **Your Agents** puts a live test chat on the left and the agent's configuration on the right, so you can change something and immediately ask a question about it.
 
-Every agent in Agntlabs.ai is trained on your own data. This page explains how to create an agent and feed it the knowledge it needs to answer your customers' questions.
+## Creating one
 
-## Create an Agent
+Click **Create Agent**. You get a **draft** straight away — the Draft chip stays on it until you publish.
 
-1. Log in to your [dashboard](https://agntlabs.ai/dashboard)
-2. Click **Create Agent**
-3. Enter a name for your agent — this appears in the chat widget header
-4. Proceed to add your knowledge sources
+<Note>
+One draft at a time. If you already have an unfinished draft, creating a new agent replaces it, and everything in it goes — including any sources you added. AgntLabs names what it is about to delete before doing it.
+</Note>
 
-## Adding Sources
+Drafts do not count against your plan's agent limit. Only published agents do.
 
-Your agent's quality depends on the sources you provide. You can use any combination of the three source types below.
+## The configuration column
 
-<CardGroup cols={3}>
-  <Card title="Files" icon="file-pdf">
-    Upload PDF, DOCX, or TXT files. Great for product manuals, help docs, policy documents, and FAQs.
-  </Card>
-  <Card title="Website URLs" icon="globe">
-    Paste a URL and the agent crawls the page content. Useful for pulling in existing help center or marketing pages.
-  </Card>
-  <Card title="Q&A Pairs" icon="comments">
-    Add specific question-answer pairs. Gives you precise control over how your agent responds to common questions.
-  </Card>
-</CardGroup>
+<AccordionGroup>
+  <Accordion title="Identity">
+    Four fields, one **Save** for the whole block:
 
-### File Uploads
+    | Field | What it's for |
+    |---|---|
+    | **Name** | What you call the agent in the dashboard |
+    | **Business name** | The name it uses when talking about your business |
+    | **Role** | A job title — "Appointment booker", "Support assistant" |
+    | **Goal** | What a good conversation achieves |
 
-Supported formats: **PDF**, **DOCX**, **TXT**
+    Role and Goal shape how the agent behaves, not just how it is labelled.
+  </Accordion>
 
-File size limits depend on your plan:
+  <Accordion title="Instructions">
+    Free-text rules for how your agent should behave — what to always mention, what to never promise, how to handle a specific kind of request.
 
-| Plan | Max File Size |
-|------|---------------|
-| Free | 5 MB |
-| Standard | 50 MB |
-| Pro | 100 MB |
-| Elite | 200 MB |
+    The row shows a short preview so you can see whether instructions exist without opening the panel.
+  </Accordion>
 
-<Tip>Break large documents into smaller, focused files. An agent trained on 5 targeted documents often performs better than one trained on a single 50-page manual.</Tip>
+  <Accordion title="Knowledge base">
+    What the agent has read. The closed row summarises it — total sources, plus how many are still unpublished or failed to read.
 
-### Website URLs
+    See [Knowledge base](/agent/knowledge-base).
+  </Accordion>
 
-Paste any publicly accessible URL. The agent extracts and indexes the text content from the page.
+  <Accordion title="Agent details">
+    Storage used, source counts and other stats for this agent.
+  </Accordion>
+</AccordionGroup>
 
-- One URL per entry
-- The agent reads the page content at the time of submission
-- To update, remove the old URL and add it again
+Below these you will see **Tools**, **Workflows**, **Triggers**, **Schedule** and **Guardrails** marked *Soon*. They are placeholders for work in progress — they do nothing yet.
 
-### Q&A Pairs
+## The knowledge base summary
 
-Q&A pairs let you define exact answers for specific questions. This is the most precise way to control your agent's responses.
+The closed Knowledge base row is deliberately precise. "18 sources" on its own would suggest eighteen sources your agent can answer from, which is not true while some are unpublished or unreadable. So it reports them separately:
 
-- Write the question as a customer would ask it
-- Write the answer exactly as you want the agent to respond
-- Q&A pairs take priority over general document content when a match is found
+- **Total** — every source in the list
+- **Unpublished** — added, but with no vectors behind it yet. Press **Publish**.
+- **Failed** — could not be read at all. A website that would not crawl still occupies a row.
 
-<Note>Q&A pair limits vary by plan: Free gets 1,000 pairs, Standard gets 1,500, Pro gets 3,000, and Elite gets 5,000.</Note>
+<Warning>A failed source counts in the total. If the numbers look higher than the answers your agent can give, open the panel and check for failures.</Warning>
 
-## What Happens When You Create an Agent
+## Testing
 
-When you click **Create Agent**, the system:
+The left pane is a real conversation with the selected agent, using the same pipeline your customers hit — the same retrieval, the same actions, the same deflection behaviour.
 
-1. Processes all your uploaded files and extracts the text content
-2. Splits the content into smaller chunks for efficient retrieval
-3. Creates vector embeddings of each chunk and stores them in your agent's knowledge base
-4. Your agent is ready to answer questions based on this knowledge
+Worth trying:
 
-This process usually takes a few seconds to a couple of minutes depending on the amount of content.
+- **Your top questions.** Are the answers right?
+- **Off-topic questions.** It should decline, not improvise.
+- **Vague questions.** Does it ask a sensible follow-up?
+- **Each enabled action.** Ask naturally — "can I book a call?" — rather than reciting keywords.
 
-## Tips for Good Training Data
+<Tip>Your own test chats are counted separately from customer traffic in Analytics, so testing does not distort your quality metrics.</Tip>
 
-- **Be specific** — Detailed, well-written content produces better answers than vague bullet points
-- **Cover common questions** — Look at your support inbox and add content that addresses the most frequent topics
-- **Use Q&A pairs for precision** — If a specific question needs an exact answer, add it as a Q&A pair rather than relying on document retrieval
-- **Keep content current** — Remove outdated sources and add new ones as your product or service evolves
-- **Test after adding sources** — Use the [test page](/agent/testing-and-deploying) to verify your agent handles key questions correctly
+## Publishing
+
+**Publish** lives in the Knowledge base panel. It:
+
+1. Reads every unpublished source
+2. Splits the content into chunks
+3. Creates embeddings and stores them for this agent
+4. Applies any staged edits or removals to live sources
+5. Turns a draft into a live agent
+
+Until you publish, a new source is inert.
+
+<Warning>
+Save your Identity fields before publishing. Publishing refreshes the page, which discards unsaved text in those inputs. AgntLabs blocks Publish while they are dirty.
+</Warning>
+
+If some sources fail, the rest still publish. The failed ones stay in the queue so you can retry.
+
+## Agent limits
+
+| Plan | Agents |
+|---|---|
+| Free | 1 |
+| Starter | 1 |
+| Pro | 2 |
+| Elite | 3 |
+
+Drafts are free. See [Plans & Billing](/billing/plans).
+
+## Shared agents
+
+If you have been added to someone else's account, their agents appear in your list alongside your own.
+
+A **Viewer** sees a "View only" banner at the top of the configuration column and gets no editing controls at all — no Save, no Upload, no Add source. That is intentional: a button that would fail is worse than no button. See [Team members](/account/team).
